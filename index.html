@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret Surprise</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to top, #1a1a1a, #000);
+            font-family: Arial, sans-serif;
+        }
+
+        /* Center button */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background: #ff69b4;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff1493;
+            transform: scale(1.1);
+        }
+
+        /* Popup */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #222;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.5);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        /* Floating butterflies */
+        .butterfly {
+            position: absolute;
+            font-size: 24px;
+            animation: fly 10s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) translateX(0); }
+            100% { transform: translateY(-10vh) translateX(100px); }
+        }
+
+        /* Flowers */
+        .flower {
+            position: absolute;
+            font-size: 20px;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="color:white;">Click for a Secret Surprise 👀</h2>
+    <button onclick="showSurprise()">Open</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        Hey... you're so gorgeous 😌✨
+    </div>
+</div>
+
+<script>
+    function showSurprise() {
+        document.getElementById("popup").style.display = "flex";
+
+        // Create butterflies
+        for (let i = 0; i < 10; i++) {
+            let b = document.createElement("div");
+            b.className = "butterfly";
+            b.innerHTML = "🦋";
+            b.style.left = Math.random() * 100 + "vw";
+            b.style.animationDuration = (5 + Math.random() * 5) + "s";
+            document.body.appendChild(b);
+        }
+
+        // Create flowers
+        for (let i = 0; i < 10; i++) {
+            let f = document.createElement("div");
+            f.className = "flower";
+            f.innerHTML = "🌸";
+            f.style.left = Math.random() * 100 + "vw";
+            f.style.animationDuration = (6 + Math.random() * 4) + "s";
+            document.body.appendChild(f);
+        }
+    }
+</script>
+
+</body>
+</html>
